@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mithun Bharadhwaj</title>
+  <meta name="description" content="Portfolio of Mithun Bharadhwaj: projects, designs and coding profiles.">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #000;
+      --paper: #fff;
+      --line: #ddd;
+      --mute: #666;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 5;
+    }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+
+    nav a,
+    .links a {
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-right: 20px;
+    }
+
+    .links a {
+      margin-left: 16px;
+    }
+
+    nav a:hover,
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .name {
+      font-size: 14px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      margin: 70px 0 0;
+    }
+
+    .ph {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      background: #e9e9e9;
+      filter: grayscale(1) contrast(1.1);
+    }
+
+    .hero .ph {
+      aspect-ratio: 3/2;
+    }
+
+    .intro {
+      max-width: 560px;
+      margin: 48px auto 0;
+      text-align: center;
+    }
+
+    section {
+      margin-top: 120px;
+      scroll-margin-top: 70px;
+    }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      margin: 0 0 28px;
+      text-align: center;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 3fr auto;
+      gap: 24px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row:hover .t {
+      text-decoration: underline;
+    }
+
+    .t {
+      font-weight: 500;
+    }
+
+    .d,
+    .y {
+      color: var(--mute);
+    }
+
+    /* ---------- designs ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figure .ph {
+      aspect-ratio: auto;
+      height: auto;
+      object-fit: contain;
+      transition: filter .25s;
+    }
+
+    figure:hover .ph {
+      filter: none;
+    }
+
+    figcaption {
+      font-size: 12px;
+      color: var(--mute);
+      margin-top: 8px;
+    }
+
+    /* families: side by side, each holds its own sets */
+    .families {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px 40px;
+      align-items: start;
+    }
+
+    .family h3 {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin: 0 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .family .grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    /* set = 2x2 preview that opens a full viewer */
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border: 0;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .mosaic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(1) contrast(1.1);
+      transition: filter .25s;
+    }
+
+    .mosaic:hover img {
+      filter: none;
+    }
+
+    .set figcaption::after {
+      content: " · click to view";
+    }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 20;
+      overflow-y: auto;
+    }
+
+    .viewer[hidden] {
+      display: none;
+    }
+
+    .vclose {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      padding: 10px 18px;
+      z-index: 21;
+    }
+
+    .vbody {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 20px 60px;
+    }
+
+    .vbody h3 {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-align: center;
+      margin: 0 0 32px;
+    }
+
+    .vbody figure {
+      margin-bottom: 36px;
+    }
+
+    .vbody img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ---------- contact ---------- */
+    .signup {
+      text-align: center;
+      margin: 120px 0 100px;
+    }
+
+    .signup form {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    input {
+      padding: 14px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      width: 240px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 14px 28px;
+      background: #000;
+      color: #fff;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--mute);
+      font-size: 12px;
+      padding-bottom: 60px;
+    }
+
+    @media (max-width:760px) {
+      .bar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 10px;
+      }
+
+      .links {
+        text-align: center;
+      }
+
+      .links a {
+        margin: 0 8px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* families only stack on very narrow screens */
+    @media (max-width:520px) {
+      .families {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="bar">
+      <nav>
+        <a href="#top">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#designs">Designs</a>
+      </nav>
+      <div class="name">Mithun Bharadhwaj</div>
+      <div class="links">
+        <a href="https://github.com/MIBHA">GitHub</a>
+        <a href="https://codeforces.com/profile/r4scal">Codeforces</a>
+        <a href="https://atcoder.jp/users/mibha">AtCoder</a>
+        <a href="https://www.instagram.com/mi.bha">Instagram</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <!-- replace hero.jpg with your own B&W photo -->
+      <img class="ph" src="hero.jpg" alt="Black and white mountain landscape">
+    </div>
+    <p class="intro">Engineer, Designer, Athlete. I build things and design things. Here is some of it.</p>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <!-- copy one <a class="row"> per project -->
+      <a class="row" href="https://github.com/MIBHA/jarvis">
+        <span class="t">Jarvis</span>
+        <span class="d">A voice assistant in Python that listens, understands and acts on spoken commands.</span>
+        <span class="y">2026</span>
+      </a>
+      <a class="row" href="#">
+        <span class="t">Photo clustering</span>
+        <span class="d">Research paper on grouping photos by visual similarity.</span>
+        <span class="y">2026</span>
+      </a>
+      <a class="row" href="#">
+        <span class="t">Project name</span>
+        <span class="d">One line on what it does and what you used.</span>
+        <span class="y">2025</span>
+      </a>
+    </section>
+
+    <section id="designs">
+      <h2>Designs</h2>
+      <div class="families">
+
+        <div class="family">
+          <h3>Sports</h3>
+          <div class="grid">
+            <figure class="set" data-title="Snowboarding" data-images="designs/sports/snowboarding/1.jpg|Commit the Air, 2026;
+                    designs/sports/snowboarding/2.jpg|Board detail, 2026;
+                    designs/sports/snowboarding/3.jpg|Layout, 2026;
+                    designs/sports/snowboarding/4.jpg|Concept, 2026">
+              <figcaption>Sports/ Snowboarding and more, Vintage, 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="family">
+          <h3>Music</h3>
+          <div class="grid">
+            <figure class="set" data-title="Music posters" data-images="designs/music/david-dallas/1.jpg|Tour Poster, 2026;
+                     designs/music/2.jpg|Dua Lipa, 2026;
+                     designs/music/3.jpg|Lana Del Rey, 2026;
+                     designs/music/david-dallas/4.jpg|Ticket art, 2026">
+              <figcaption>Music Posters, 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="family">
+          <h3>T- Designs</h3>
+          <div class="grid">
+            <figure class="set" data-title="T- designs" data-images="designs/T-designs/1.jpg|A$AP ROCKY, 2026;
+                     designs/T-designs/2.jpg|EsDeeKid, 2026;
+                     designs/music/david-dallas/3.jpg|Social cut, 2026;
+                     designs/music/david-dallas/4.jpg|Ticket art, 2026">
+              <figcaption> T-Shirt designs, 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+
+
+        <div class="family">
+          <h3>Others</h3>
+          <div class="grid">
+            <figure class="set" data-title="Others" data-images="designs/Others/1.jpg|Cover, Swiss, 2026;
+                     designs/Others/2.jpg|Reciept, 2026;
+                     designs/editorial/kalashnikov/3.jpg|Type study, 2026;
+                     designs/editorial/kalashnikov/4.jpg|Detail, 2026">
+              <figcaption>Swiss/Editorial and others, 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="profiles">
+      <h2>Coding profiles</h2>
+      <a class="row" href="https://github.com/MIBHA">
+        <span class="t">GitHub</span><span class="d">Source code for my projects.</span>
+        <span class="y">MIBHA</span>
+      </a>
+      <a class="row" href="https://codeforces.com/profile/r4scal">
+        <span class="t">Codeforces</span><span class="d">Competitive programming contests and rating.</span>
+        <span class="y">r4scal</span>
+      </a>
+      <a class="row" href="https://atcoder.jp/users/mibha">
+        <span class="t">AtCoder</span><span class="d">Algorithm contests and rating.</span>
+        <span class="y">mibha</span>
+      </a>
+    </section>
+
+    <section class="signup" id="contact">
+      <p>Want to work together or just say hi?</p>
+      <form action="https://formspree.io/f/xzeeoewp" method="POST">
+        <input type="email" name="email" placeholder="Email Address" required aria-label="Email address">
+        <button type="submit">Get in touch</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Mithun Bharadhwaj</footer>
+
+  <!-- full-size viewer for sets -->
+  <div class="viewer" id="viewer" hidden>
+    <button class="vclose" id="vclose" type="button">Close ✕</button>
+    <div class="vbody" id="vbody"></div>
+  </div>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+    const vbody = document.getElementById('vbody');
+
+    function openViewer(items, title) {
+      vbody.innerHTML = '';
+      const h = document.createElement('h3');
+      h.textContent = title;
+      vbody.appendChild(h);
+      items.forEach(it => {
+        const fig = document.createElement('figure');
+        const img = document.createElement('img');
+        img.src = it.src;
+        img.alt = it.caption || title;
+        fig.appendChild(img);
+        if (it.caption) {
+          const cap = document.createElement('figcaption');
+          cap.textContent = it.caption;
+          fig.appendChild(cap);
+        }
+        vbody.appendChild(fig);
+      });
+      viewer.hidden = false;
+      viewer.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeViewer() {
+      viewer.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.set').forEach(set => {
+      // "file|caption" pairs separated by semicolons
+      const items = set.dataset.images
+        .split(';')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(s => {
+          const [src, ...rest] = s.split('|');
+          return { src: src.trim(), caption: rest.join('|').trim() };
+        });
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mosaic';
+      btn.setAttribute('aria-label', 'Open ' + set.dataset.title);
+      items.slice(0, 4).forEach(it => {
+        const img = document.createElement('img');
+        img.src = it.src;
+        img.alt = '';
+        img.loading = 'lazy';
+        btn.appendChild(img);
+      });
+      set.prepend(btn);
+      btn.addEventListener('click', () => openViewer(items, set.dataset.title));
+    });
+
+    document.getElementById('vclose').addEventListener('click', closeViewer);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeViewer(); });
+  </script>
+</body>
+
+</html>
